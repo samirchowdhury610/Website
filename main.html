@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samir Chowdhury | CSE DIU</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Custom Keyframe Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes tilt {
+            0%, 50%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
+        }
+        .animate-tilt {
+            animation: tilt 8s infinite linear;
+        }
+
+        /* Nav Link Underline Effect */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hide Scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 10px;
+        }
+
+        /* WhatsApp Pulse Effect */
+        .whatsapp-btn:hover {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- Replace your number after wa.me/ -->
+    <a href="https://wa.me/8801623237628" target="_blank" class="whatsapp-btn fixed bottom-6 right-6 z-[1000] bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl transition-all duration-300 hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- NAVIGATION BAR -->
+    <nav id="navbar" class="fixed w-full z-[100] transition-all duration-300 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-white/80 backdrop-blur-md py-3 px-6 rounded-2xl shadow-sm border border-white/20">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-black tracking-tighter text-blue-600">
+                SAMIR<span class="text-slate-800">.CH</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 font-semibold text-slate-600">
+                <a href="#home" class="nav-link hover:text-blue-600">Home</a>
+                <a href="#about" class="nav-link hover:text-blue-600">About</a>
+                <a href="#projects" class="nav-link hover:text-blue-600">Projects</a>
+                <a href="#contact" class="bg-blue-600 text-white px-6 py-2.5 rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">Hire Me</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="menu-btn" class="md:hidden text-slate-800 focus:outline-none">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 mx-auto max-w-[95%] bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="flex flex-col p-4 space-y-4 font-medium">
+                <a href="#home" class="mobile-link py-2 px-4 hover:bg-blue-50 rounded-lg">Home</a>
+                <a href="#about" class="mobile-link py-2 px-4 hover:bg-blue-50 rounded-lg">About</a>
+                <a href="#projects" class="mobile-link py-2 px-4 hover:bg-blue-50 rounded-lg">Projects</a>
+                <a href="#contact" class="py-3 px-4 bg-blue-600 text-white text-center rounded-lg">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <h2 class="text-blue-600 font-bold tracking-widest uppercase text-sm mb-4">Available for Projects</h2>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 leading-tight mb-6">
+                    Hi, I am <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Samir Chowdhury</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-md">
+                    I am a Computer Science & Engineering student at Daffodil International University specializing in Java programming language and modern C.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#projects" class="px-8 py-4 bg-slate-900 text-white rounded-2xl hover:bg-slate-800 transition-all shadow-xl">My Projects</a>
+                    <div class="flex items-center space-x-4 px-4 text-slate-600">
+                        <a href="https://github.com/samirchowdhury610" target="_blank" class="hover:text-blue-600 transition text-xl"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="hover:text-blue-600 transition text-xl"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Animated Hero Mockup -->
+            <div class="hidden md:block relative" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="absolute top-0 -left-4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+                <div class="absolute -bottom-8 right-0 w-72 h-72 bg-indigo-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+                <div class="relative bg-white p-8 rounded-[2rem] shadow-2xl border border-slate-100 animate-float">
+                   <div class="flex items-center space-x-4 mb-6">
+                       <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                       <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                       <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                   </div>
+                   <code class="text-sm md:text-base">
+                       <span class="text-purple-600">class</span> <span class="text-blue-600">SamirChowdhury</span> {<br>
+                       &nbsp;&nbsp;constructor() {<br>
+                       &nbsp;&nbsp;&nbsp;&nbsp;this.location = <span class="text-green-600">"DIU, BD"</span>;<br>
+                       &nbsp;&nbsp;&nbsp;&nbsp;this.focus = [<span class="text-green-600">"Java", "C", "DSA"</span>];<br>
+                       &nbsp;&nbsp;}<br>
+                       }
+                   </code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED ABOUT & PROFILE SECTION -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <!-- Profile Picture (Color All Time) -->
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="relative group mx-auto max-w-[400px]">
+                        <!-- Glow Background -->
+                        <div class="absolute -inset-2 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-3xl blur opacity-25 group-hover:opacity-60 transition duration-1000 animate-tilt"></div>
+                        
+                        <!-- Image Container -->
+                        <div class="relative bg-white p-3 rounded-3xl shadow-2xl group-hover:scale-[1.02] transition-transform duration-500 overflow-hidden">
+                            <div class="animate-float">
+                                <!-- Your Image -->
+                                <img src="IMG_6269(1) - Copy.jpg" 
+                                     alt="Samir Chowdhury" 
+                                     class="rounded-2xl transition-all duration-700 h-[450px] w-full object-cover">
+                            </div>
+                            
+                            <!-- Floating Card on Image -->
+                            <div class="absolute bottom-8 right-8 bg-white/90 backdrop-blur px-6 py-4 rounded-2xl shadow-xl transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                                <p class="text-slate-800 font-bold">Samir Chowdhury</p>
+                                <p class="text-blue-600 text-sm font-medium">CSE @ DIU</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h3 class="text-blue-600 font-bold mb-2">My Biography</h3>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-6 uppercase tracking-tight">Passionate <span class="text-blue-600">CSE</span> Student</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-8">
+                        I am currently studying Computer Science and Engineering at <strong>Daffodil International University</strong>. I am focused on mastering programming logic and building efficient software solutions.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="p-4 bg-slate-50 rounded-2xl border-b-4 border-blue-600 shadow-sm">
+                            <h4 class="text-2xl font-bold text-slate-900">03+</h4>
+                            <p class="text-slate-500 text-sm uppercase font-bold">Languages</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-2xl border-b-4 border-indigo-600 shadow-sm">
+                            <h4 class="text-2xl font-bold text-slate-900">10+</h4>
+                            <p class="text-slate-500 text-sm uppercase font-bold">Academic Projects</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/8801623237628" target="_blank" class="inline-flex items-center space-x-2 bg-green-500 text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-green-200 hover:bg-green-600 transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Featured Projects</h2>
+                <p class="text-slate-500">My technical implementations in DSA, Java, and C/C++</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: DSA -->
+                <div class="group bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-slate-100" data-aos="fade-up">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">PhoneBook Management System</h3>
+                    <p class="text-slate-500 text-sm mb-6">"Developed a featured Contact Management System in C that bridges the gap between CLI and GUI. This project demonstrates mastery over Data Structures, File Persistence, and interactive User Interface design within the Windows environment."</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-slate-100 text-xs font-bold rounded-full">C++</span>
+                        <span class="px-3 py-1 bg-slate-100 text-xs font-bold rounded-full">DSA</span>
+                    </div>
+                    <a href="https://github.com/samirchowdhury610/PhoneBook-Managment-syustem/blob/main/main.c" class="text-blue-600 font-bold flex items-center">
+                        View Code <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: C/C++ -->
+                <div class="group bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-slate-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">C/C++ Projects</h3>
+                    <p class="text-slate-500 text-sm mb-6">System programming and File management systems using core C and C++ logic.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-slate-100 text-xs font-bold rounded-full">File IO</span>
+                        <span class="px-3 py-1 bg-slate-100 text-xs font-bold rounded-full">OOP</span>
+                    </div>
+                    <a href="#" class="text-indigo-600 font-bold flex items-center">
+                        View Code <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Java -->
+                <div class="group bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-slate-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                        <i class="fa-brands fa-java text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Java GUI Apps</h3>
+                    <p class="text-slate-500 text-sm mb-6">Desktop applications developed with Java Swing/FX and database connectivity.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-slate-100 text-xs font-bold rounded-full">Java FX</span>
+                        <span class="px-3 py-1 bg-slate-100 text-xs font-bold rounded-full">JDBC</span>
+                    </div>
+                    <a href="#" class="text-orange-600 font-bold flex items-center">
+                        View Code <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACT -->
+    <footer id="contact" class="bg-slate-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-3xl font-bold mb-4">Let's work together</h2>
+                <p class="text-slate-400 mb-8">Feel free to reach out for projects or collaborations.</p>
+                <a href="mailto:samirchowdhury610@gmail.com" class="text-2xl font-bold text-blue-400 border-b-2 border-blue-400 pb-2 hover:text-white hover:border-white transition-all">
+                    Send Me E-Mail
+                </a>
+            </div>
+            <div class="flex justify-start md:justify-end space-x-6 text-3xl" data-aos="fade-left">
+                <a href="https://github.com/samirchowdhury610" target="_blank" class="hover:text-blue-400 transition-all hover:-translate-y-2"><i class="fa-brands fa-github"></i></a>
+                <a href="https://wa.me/8801623237628" target="_blank" class="hover:text-green-400 transition-all hover:-translate-y-2"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" class="hover:text-blue-400 transition-all hover:-translate-y-2"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-blue-400 transition-all hover:-translate-y-2"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 border-t border-slate-800 mt-16 pt-8 text-center text-slate-500 text-sm">
+            <p>&copy; 2026 Samir Chowdhury. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.querySelector('div').classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('py-2');
+                nav.querySelector('div').classList.remove('shadow-xl');
+            }
+        });
+    </script>
+</body>
+</html>
